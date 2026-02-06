@@ -1,0 +1,17 @@
+# Secrets and Environment Variables
+.env
+instance/
+
+# Python Cache and Virtual Envs
+__pycache__/
+*.py[cod]
+venv/
+env/
+
+# Uploaded User Files
+uploads/
+passer.txt
+
+# OS specific
+.DS_Store
+Thumbs.db
