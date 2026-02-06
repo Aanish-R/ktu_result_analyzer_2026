@@ -376,8 +376,10 @@ def reset_password(token):
             
     return render_template('reset_password.html', token=token)
 
-if __name__ == '__main__':
-    with app.app_context():
-        db.create_all()
+# Create database tables if they don't exist (Runs on import for production)
+with app.app_context():
+    db.create_all()
     os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
+
+if __name__ == '__main__':
     app.run(debug=True, port=5000)
