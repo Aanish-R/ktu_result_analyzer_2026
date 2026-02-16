@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - KTU Result Analyzer</title>
+    <title>Login - KTU Result Analyser</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -12,7 +12,7 @@
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <script>
         (function () {
-            const savedTheme = localStorage.getItem('theme') || 'dark';
+            const savedTheme = localStorage.getItem('theme') || 'light';
             document.documentElement.setAttribute('data-theme', savedTheme);
         })();
     </script>
@@ -55,8 +55,8 @@
 
         .auth-input {
             width: 100%;
-            background: var(--input-bg, rgba(255, 255, 255, 0.05));
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: var(--input-bg);
+            border: var(--glass-border);
             color: var(--text-primary);
             padding: 0.85rem 1rem;
             border-radius: 12px;
@@ -69,50 +69,6 @@
             border-color: var(--primary-accent);
             background: rgba(255, 255, 255, 0.08);
             box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
-        }
-
-        .divider {
-            display: flex;
-            align-items: center;
-            margin: 2rem 0;
-            color: var(--text-secondary);
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-        }
-
-        .divider::before,
-        .divider::after {
-            content: "";
-            flex: 1;
-            height: 1px;
-            background: rgba(255, 255, 255, 0.1);
-        }
-
-        .divider span {
-            padding: 0 1rem;
-        }
-
-        .btn-google-auth {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.75rem;
-            width: 100%;
-            background: white;
-            color: #1e293b;
-            border: none;
-            padding: 0.85rem;
-            border-radius: 12px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: transform 0.2s, background 0.2s;
-            text-decoration: none;
-        }
-
-        .btn-google-auth:hover {
-            background: #f1f5f9;
-            transform: translateY(-2px);
         }
 
         .flash-messages {
@@ -140,8 +96,9 @@
     </div>
     <div class="auth-container">
         <div class="auth-card">
-            <div class="app-logo">
-                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <div class="app-logo"
+                style="background: linear-gradient(135deg, var(--primary-accent), var(--secondary-accent)); display: inline-flex; width: 64px; height: 64px; border-radius: 16px; align-items: center; justify-content: center; margin-bottom: 2rem;">
+                <svg width="32" height="32" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M10 30V10H14V30H10Z" fill="white" />
                     <path d="M18 30V18H22V30H18Z" fill="white" fill-opacity="0.8" />
                     <path d="M26 30V22H30V30H26Z" fill="white" fill-opacity="0.6" />
@@ -149,8 +106,8 @@
                         stroke-linejoin="round" />
                 </svg>
             </div>
-            <h2 style="font-size: 1.75rem; color: white;">Welcome Back</h2>
-            <p style="color: var(--text-secondary); margin-top: 0.5rem;">Log in to your analyzer account</p>
+            <h2 style="font-size: 1.75rem; color: var(--text-primary);">Welcome Back</h2>
+            <p style="color: var(--text-secondary); margin-top: 0.5rem;">Log in to your Analyser account</p>
 
             <form class="auth-form" action="/login" method="post">
                 {% with messages = get_flashed_messages() %}
@@ -177,7 +134,7 @@
                     <input type="password" name="password" class="auth-input" placeholder="••••••••" required>
                 </div>
 
-                <button type="submit" class="btn-primary" style="margin-top: 1rem;">Sign In</button>
+                <button type="submit" class="auth-button" style="margin-top: 1rem;">Sign In</button>
             </form>
 
             <p style="margin-top: 2rem; color: var(--text-secondary); font-size: 0.9rem;">

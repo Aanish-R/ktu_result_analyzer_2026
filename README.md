@@ -1,12 +1,12 @@
 # KTU Result Analyser
 
-A web-based tool designed to extract, analyze, and visualize student examination results from KTU (Kerala Technological University) result PDFs. Built with Flask, this application simplifies the process of generating detailed result statistics and reports.
+A web-based AI-Powered tool designed to extract, analyze, and visualize student examination results from KTU (Kerala Technological University) result PDFs. Built with Flask, this application simplifies the process of generating detailed result statistics and reports.
 
 ## Features
 
 *   **PDF Parsing**: Automatically extracts student results (Register Number, Department, Year, Component Grades) from official KTU result PDFs.
 *   **Analytics Dashboard**:
-    *   **Department-wise Breakdown**: View performance metrics separated by department (CS, EC, EE, ME, CE, etc.).
+    *   **Department-wise Breakdown**: View performance metrics separated by department (AI, CS, EC, ME, etc.).
     *   **Year-wise Analysis**: Filter results based on the admission year.
     *   **Subject-level Statistics**: Detailed pass/fail counts and percentages for each course.
 *   **Excel Export**: Download comprehensive reports including:
@@ -32,8 +32,8 @@ A web-based tool designed to extract, analyze, and visualize student examination
 
 1.  **Clone the repository:**
     ```bash
-    git clone https://github.com/Aanish-R/ktu-result-analyzer.git
-    cd ktu-result-analyzer
+    git clone https://github.com/Aanish-R/ktu-result-analyser.git
+    cd ktu-result-analyser
     ```
 
 2.  **Create a virtual environment (Recommended):**

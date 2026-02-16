@@ -1,7 +1,8 @@
 Flask
-pdfplumber
+pymupdf
 pandas
 openpyxl
+xlsxwriter
 werkzeug
 flask-login
 flask-sqlalchemy

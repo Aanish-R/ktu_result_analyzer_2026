@@ -125,8 +125,8 @@ header p {
     text-align: center;
     max-width: 600px;
     margin: 0 auto;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.25);
 }
 
 .upload-card:hover {
@@ -280,26 +280,29 @@ header p {
     }
 }
 
-.btn-google {
-    background: linear-gradient(135deg, #10b981, #059669);
+.auth-button {
+    background: var(--primary-accent);
     color: white;
     border: none;
-    padding: 1rem 2rem;
-    border-radius: 12px;
+    padding: 0.875rem 2rem;
+    border-radius: 8px;
     font-size: 1rem;
     font-weight: 600;
     cursor: pointer;
-    transition: transform 0.2s;
-    margin-top: 2rem;
-    display: inline-block;
-    width: auto;
-    text-decoration: none;
-    margin-left: 1rem;
+    transition: all 0.3s ease;
+    width: 100%;
+    box-shadow: 0 2px 8px rgba(99, 102, 241, 0.2);
 }
 
-.btn-google:hover {
-    transform: scale(1.02);
-    opacity: 0.95;
+.auth-button:hover {
+    background: var(--secondary-accent);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+}
+
+.auth-button:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(99, 102, 241, 0.2);
 }
 
 .toast {
@@ -540,7 +543,6 @@ header p {
 
 .stat-card {
     background: var(--card-bg);
-    backdrop-filter: blur(12px);
     border: var(--glass-border);
     padding: 1.5rem;
     border-radius: 16px;
@@ -604,10 +606,18 @@ tr:hover {
     color: #34d399;
 }
 
-.grade-fail {
-    background: rgba(239, 68, 68, 0.2);
-    color: #f87171;
+.visual-analytics {
+    animation: fadeInDown 1.2s ease-out;
 }
+
+.visual-analytics .stat-card {
+    transition: transform 0.3s ease;
+}
+
+.visual-analytics .stat-card:hover {
+    transform: scale(1.02);
+}
+
 
 @keyframes fadeInDown {
     from {
@@ -648,7 +658,6 @@ tr:hover {
 
 .history-item {
     background: var(--history-bg);
-    backdrop-filter: blur(12px);
     border: var(--glass-border);
     padding: 1rem 1.5rem;
     border-radius: 16px;

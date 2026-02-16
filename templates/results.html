@@ -4,13 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Analysis Results - KTU Result Analyzer</title>
+    <title>Analysis Results - KTU Result Analyser</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
     <script>
         (function () {
-            const savedTheme = localStorage.getItem('theme') || 'dark';
+            const savedTheme = localStorage.getItem('theme') || 'light';
             document.documentElement.setAttribute('data-theme', savedTheme);
         })();
     </script>
@@ -80,10 +80,10 @@
         <header style="margin-bottom: 2rem;">
             <div class="app-logo">
                 <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M10 30V10H14V30H10Z" fill="white" />
-                    <path d="M18 30V18H22V30H18Z" fill="white" fill-opacity="0.8" />
-                    <path d="M26 30V22H30V30H26Z" fill="white" fill-opacity="0.6" />
-                    <path d="M14 14L22 22L30 14" stroke="white" stroke-width="3" stroke-linecap="round"
+                    <path d="M10 30V10H14V30H10Z" fill="currentColor" />
+                    <path d="M18 30V18H22V30H18Z" fill="currentColor" fill-opacity="0.8" />
+                    <path d="M26 30V22H30V30H26Z" fill="currentColor" fill-opacity="0.6" />
+                    <path d="M14 14L22 22L30 14" stroke="currentColor" stroke-width="3" stroke-linecap="round"
                         stroke-linejoin="round" />
                 </svg>
             </div>
@@ -101,76 +101,10 @@
                     style="display: inline-flex; align-items: center; gap: 0.5rem; width: auto; text-decoration: none;">
                     <i class="ph ph-file-xls"></i> Download Excel Report
                 </a>
-                <button onclick="openInGoogleSheets()" class="btn-google"
-                    style="display: inline-flex; align-items: center; gap: 0.5rem;">
-                    <i class="ph ph-google-logo"></i> Open in Google Sheets
-                </button>
             </div>
         </header>
 
-        <!-- Google Sheets Instruction Modal -->
-        <div id="googleModal" class="modal-overlay">
-            <div class="modal">
-                <div class="modal-header">
-                    <i class="ph ph-google-logo" style="font-size: 2rem; color: #10b981;"></i>
-                    <h2>Open in Google Sheets</h2>
-                </div>
-                <div class="modal-body">
-                    <p>Because this app runs locally on your computer, you need to manually import the file. It's easy:
-                    </p>
-                    <div class="steps">
-                        <div class="step">
-                            <span class="step-num">1</span>
-                            <p>We will download <b>ktu_result_google_sheets.xlsx</b> to your computer.</p>
-                        </div>
-                        <div class="step">
-                            <span class="step-num">2</span>
-                            <p>We will open a <b>blank Google Sheet</b> in a new tab.</p>
-                        </div>
-                        <div class="step">
-                            <span class="step-num">3</span>
-                            <p>Simply <b>Drag and Drop</b> the downloaded file into that blank sheet.</p>
-                        </div>
-                    </div>
-                </div>
-                <button onclick="proceedToGoogleSheets()" class="btn-primary" style="margin-top: 1rem;">
-                    Got it, Open Sheet
-                </button>
-                <button onclick="closeModal()"
-                    style="background: none; border: none; color: var(--text-secondary); margin-top: 1rem; cursor: pointer; text-decoration: underline;">
-                    Cancel
-                </button>
-            </div>
-        </div>
-
-        <script>
-            function openInGoogleSheets() {
-                const modal = document.getElementById('googleModal');
-                modal.classList.add('show');
-            }
-
-            function closeModal() {
-                const modal = document.getElementById('googleModal');
-                modal.classList.remove('show');
-            }
-
-            function proceedToGoogleSheets() {
-                closeModal();
-
-                // 1. Open sheets.new in a new tab immediately
-                window.open('https://sheets.new', '_blank');
-
-                // 2. Trigger the download 
-                setTimeout(() => {
-                    const link = document.createElement('a');
-                    link.href = "{{ url_for('download_file', type='google') }}";
-                    link.download = 'ktu_result_google_sheets.xlsx';
-                    document.body.appendChild(link);
-                    link.click();
-                    document.body.removeChild(link);
-                }, 500);
-            }
-        </script>
+        <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 
         <div class="stats-grid">
             <div class="stat-card">
@@ -186,6 +120,93 @@
                 <div class="stat-value">{{ stats.subjects|length }}</div>
             </div>
         </div>
+
+        <!-- Chart Overview Section -->
+        <div class="visual-analytics" style="margin-bottom: 3rem;">
+            <h2 style="margin-bottom: 1.5rem; font-weight: 600;">Visual Overview</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 1.5rem;">
+                <div class="stat-card" style="padding: 2rem;">
+                    <h3 style="margin-bottom: 1rem; font-size: 1rem; color: var(--text-secondary);">Students by
+                        Department</h3>
+                    <div style="height: 300px;">
+                        <canvas id="deptChart"></canvas>
+                    </div>
+                </div>
+                <div class="stat-card" style="padding: 2rem;">
+                    <h3 style="margin-bottom: 1rem; font-size: 1rem; color: var(--text-secondary);">Overall Pass
+                        Comparison</h3>
+                    <div style="height: 300px;">
+                        <canvas id="passComparisonChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                try {
+                    // Data from Jinja2
+                    const deptStats = {{ stats.dept_summary | tojson | safe
+                }};
+            const labels = Object.keys(deptStats);
+            const studentCounts = labels.map(l => deptStats[l].count);
+
+            if (labels.length > 0) {
+                // 1. Department Chart
+                new Chart(document.getElementById('deptChart'), {
+                    type: 'bar',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            label: 'Student Count',
+                            data: studentCounts,
+                            backgroundColor: '#6366f1',
+                            borderRadius: 8
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: {
+                            y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.05)' } },
+                            x: { grid: { display: false } }
+                        }
+                    }
+                });
+            }
+
+            // 2. Pass vs Fail Aggregate
+            const totalPass = {{ stats.total_pass }};
+            const totalFail = {{ stats.total_fail }};
+
+            if (totalPass + totalFail > 0) {
+                new Chart(document.getElementById('passComparisonChart'), {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Passed', 'Failed/Absent'],
+                        datasets: [{
+                            data: [totalPass, totalFail],
+                            backgroundColor: ['#10b981', '#ef4444'],
+                            borderWidth: 0,
+                            hoverOffset: 10
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { position: 'bottom', labels: { color: '#94a3b8', padding: 20 } }
+                        },
+                        cutout: '70%'
+                    }
+                });
+            }
+                } catch (e) {
+                console.error("Chart initialization failed:", e);
+            }
+            });
+        </script>
 
         <div
             style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
