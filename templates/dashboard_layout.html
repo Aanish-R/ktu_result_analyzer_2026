@@ -4,7 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Dashboard - KTU Result Analyser{% endblock %}</title>
+    <title>{% block title %}Dashboard - KTU Result Analyzer{% endblock %}</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
@@ -29,9 +30,9 @@
         /* Sidebar Styles */
         .sidebar {
             width: var(--sidebar-width);
-            background: var(--card-bg);
+            background: var(--sidebar-bg);
             backdrop-filter: blur(20px);
-            border-right: var(--glass-border);
+            border-right: var(--sidebar-border);
             display: flex;
             flex-direction: column;
             padding: 2rem 1.5rem;
@@ -45,7 +46,7 @@
             gap: 0.75rem;
             margin-bottom: 3rem;
             text-decoration: none;
-            color: var(--text-primary);
+            color: var(--sidebar-text-primary);
         }
 
         .sidebar-logo div {
@@ -79,7 +80,7 @@
             padding: 0.85rem 1rem;
             border-radius: 12px;
             text-decoration: none;
-            color: var(--text-secondary);
+            color: var(--sidebar-text-secondary);
             font-weight: 500;
             transition: 0.2s;
         }
@@ -89,14 +90,14 @@
         }
 
         .nav-item:hover {
-            background: var(--btn-secondary-bg);
-            color: var(--text-primary);
+            background: var(--sidebar-hover-bg);
+            color: var(--sidebar-text-primary);
         }
 
         .nav-item.active {
-            background: rgba(99, 102, 241, 0.1);
-            color: var(--primary-accent);
-            border: 1px solid var(--primary-accent);
+            background: var(--sidebar-active-bg);
+            color: var(--sidebar-active-text);
+            border: 1px solid var(--sidebar-active-bg);
         }
 
         /* Main Content */
@@ -165,7 +166,7 @@
                 justify-content: space-around;
                 align-items: center;
                 border-right: none;
-                border-top: var(--glass-border);
+                border-top: var(--sidebar-border);
             }
 
             .sidebar-logo,
@@ -196,40 +197,32 @@
 
 <body>
     <aside class="sidebar">
-        <a href="/" class="sidebar-logo">
+        <a href="{{ url_for('dashboard') }}" class="sidebar-logo">
             <div>
-                <svg width="24" height="24" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M10 30V10H14V30H10Z" fill="currentColor" />
-                    <path d="M18 30V18H22V30H18Z" fill="currentColor" fill-opacity="0.8" />
-                    <path d="M26 30V22H30V30H26Z" fill="currentColor" fill-opacity="0.6" />
-                    <path d="M14 14L22 22L30 14" stroke="currentColor" stroke-width="3" stroke-linecap="round"
-                        stroke-linejoin="round" />
-                </svg>
+                <img src="{{ url_for('static', filename='favicon.png') }}" alt="Logo"
+                    style="width: 24px; height: 24px; border-radius: 4px;">
             </div>
-            <span>KTU Analyser</span>
+            <span>KTU Analyzer</span>
         </a>
 
         <nav class="nav-links">
-            <a href="/" class="nav-item {% if active_page == 'converter' %}active{% endif %}">
+            <a href="{{ url_for('dashboard') }}" class="nav-item {% if active_page == 'converter' %}active{% endif %}">
                 <i class="ph ph-file-pdf"></i>
                 <span>Converter</span>
             </a>
-            <a href="/calculator" class="nav-item {% if active_page == 'gpa' %}active{% endif %}">
-                <i class="ph ph-calculator"></i>
-                <span>GPA Calculator</span>
-            </a>
+
             <a href="/history" class="nav-item {% if active_page == 'history' %}active{% endif %}">
                 <i class="ph ph-clock-counter-clockwise"></i>
                 <span>History Logs</span>
             </a>
         </nav>
 
-        <div class="sidebar-footer" style="margin-top: auto; padding-top: 1rem; border-top: var(--glass-border);">
+        <div class="sidebar-footer" style="margin-top: auto; padding-top: 1rem; border-top: var(--sidebar-border);">
             <div
-                style="display: flex; align-items: center; gap: 0.75rem; color: var(--text-secondary); margin-bottom: 1rem;">
+                style="display: flex; align-items: center; gap: 0.75rem; color: var(--sidebar-text-secondary); margin-bottom: 1rem;">
                 <i class="ph ph-user-circle" style="font-size: 1.5rem; color: var(--primary-accent);"></i>
                 <div
-                    style="font-size: 0.85rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                    style="font-size: 0.85rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--sidebar-text-primary);">
                     {{ user.name }}</div>
             </div>
             <a href="/logout" class="nav-item"

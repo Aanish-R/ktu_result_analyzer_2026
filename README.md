@@ -25,14 +25,14 @@ A web-based AI-Powered tool designed to extract, analyze, and visualize student 
 ## Tech Stack
 
 *   **Backend**: Python, Flask, SQLAlchemy (SQLite)
-*   **Data Processing**: Pandas, OpenPyXL, PDFPlumber
+*   **Data Processing**: Pandas, OpenPyXL, PyMuPDF (fitz)
 *   **Frontend**: HTML, CSS (Custom Design)
 
 ## Installation
 
-1.  **Clone the repository:**
+1.  **Acquire the source code:**
+    Extract the project zip file or clone the repository provided by the developer.
     ```bash
-    git clone https://github.com/Aanish-R/ktu-result-analyser.git
     cd ktu-result-analyser
     ```
 
@@ -64,6 +64,16 @@ A web-based AI-Powered tool designed to extract, analyze, and visualize student 
     python app.py
     ```
     The app will start at `http://localhost:5000`.
+
+## ⚠️ Handover & Admin Access
+
+When sharing this project with another user or for evaluation:
+
+1.  **Environment Setup**: The receiver **must** create their own `.env` file in the root directory (using the template in step 4 above) for the application to function correctly.
+2.  **Default Admin Account**:
+    *   **Email**: `admin@ktu.edu`
+    *   **Password**: `admin123`
+    *   *Note: This account is automatically created on the first run (see bottom of `app.py`).*
 
 ## Usage
 

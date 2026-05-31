@@ -69,20 +69,35 @@ def start_app():
     os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
     
     # Run automatic cleanup
-    print("🧹 Running startup cleanup...")
+    print("Running startup cleanup...")
     cleanup_temp_files()
 
-    # Configure the UI
-    # This will automatically start Flask and open a browser window in app mode
-    # It supports Chrome, Edge, etc.
+    import threading
+    import time
+
+    def run_flask():
+        # Disable the internal Flask reloader for threaded mode
+        app.run(host="0.0.0.0", port=5000, debug=False, use_reloader=False)
+
+    # Start Flask in a separate thread
+    flask_thread = threading.Thread(target=run_flask)
+    flask_thread.daemon = True
+    flask_thread.start()
+
+    # Give the server a moment to start up
+    time.sleep(1.5)
+
+    # Use FlaskUI only to open the browser window pointing to localhost:5000
+    # This works regardless of library version
     ui = FlaskUI(
-        app=app,
-        server="flask",
+        server=None,
         width=1200,
         height=800,
         port=5000
     )
 
+    # Override the default URL to ensure it hits our server
+    ui.url = "http://127.0.0.1:5000"
     ui.run()
 
 if __name__ == "__main__":

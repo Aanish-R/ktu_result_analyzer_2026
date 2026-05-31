@@ -20,30 +20,46 @@
     --th-bg: rgba(0, 0, 0, 0.3);
     --year-block-bg: rgba(255, 255, 255, 0.03);
     --year-block-border: rgba(255, 255, 255, 0.1);
+    
+    --sidebar-bg: var(--card-bg);
+    --sidebar-text-primary: var(--text-primary);
+    --sidebar-text-secondary: var(--text-secondary);
+    --sidebar-hover-bg: var(--btn-secondary-bg);
+    --sidebar-active-bg: rgba(99, 102, 241, 0.1);
+    --sidebar-active-text: var(--primary-accent);
+    --sidebar-border: var(--glass-border);
 }
 
 [data-theme="light"] {
     --bg-color: #f1f5f9;
-    --card-bg: rgba(255, 255, 255, 0.8);
-    --primary-accent: #4f46e5;
-    --secondary-accent: #7c3aed;
+    --card-bg: #ffffff;
+    --primary-accent: #2563eb;
+    --secondary-accent: #1d4ed8;
     --text-primary: #1e293b;
     --text-secondary: #64748b;
-    --success: #059669;
-    --danger: #dc2626;
-    --glass-border: 1px solid rgba(0, 0, 0, 0.1);
-    --grad-1: rgba(99, 102, 241, 0.05);
-    --grad-2: rgba(139, 92, 246, 0.05);
-    --input-bg: rgba(255, 255, 255, 1);
-    --history-bg: rgba(255, 255, 255, 0.6);
-    --history-hover: rgba(255, 255, 255, 1);
+    --success: #22c55e;
+    --danger: #ef4444;
+    --glass-border: 1px solid rgba(0, 0, 0, 0.08);
+    --grad-1: rgba(37, 99, 235, 0.05);
+    --grad-2: rgba(37, 99, 235, 0.05);
+    --input-bg: #ffffff;
+    --history-bg: #ffffff;
+    --history-hover: #f8fafc;
     --heading-color: #1e293b;
-    --btn-secondary-bg: rgba(79, 70, 229, 0.1);
-    --btn-secondary-text: #4f46e5;
-    --drop-border: rgba(99, 102, 241, 0.2);
-    --th-bg: rgba(0, 0, 0, 0.05);
-    --year-block-bg: rgba(255, 255, 255, 0.5);
-    --year-block-border: rgba(99, 102, 241, 0.1);
+    --btn-secondary-bg: rgba(37, 99, 235, 0.1);
+    --btn-secondary-text: #2563eb;
+    --drop-border: rgba(37, 99, 235, 0.2);
+    --th-bg: #f8fafc;
+    --year-block-bg: rgba(255, 255, 255, 0.8);
+    --year-block-border: rgba(37, 99, 235, 0.15);
+
+    --sidebar-bg: #1e293b;
+    --sidebar-text-primary: #f8fafc;
+    --sidebar-text-secondary: #94a3b8;
+    --sidebar-hover-bg: rgba(255, 255, 255, 0.1);
+    --sidebar-active-bg: rgba(59, 130, 246, 0.2);
+    --sidebar-active-text: #60a5fa;
+    --sidebar-border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 * {
@@ -94,13 +110,22 @@ header p {
 }
 
 .app-logo {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     margin-bottom: 1.5rem;
     background: linear-gradient(135deg, var(--primary-accent), var(--secondary-accent));
     padding: 1rem;
     border-radius: 20px;
     box-shadow: 0 10px 20px -5px rgba(99, 102, 241, 0.4);
     animation: logoFloat 3s ease-in-out infinite;
+    text-decoration: none;
+}
+.app-logo img {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    display: block;
 }
 
 @keyframes logoFloat {

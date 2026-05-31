@@ -4,7 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - KTU Result Analyser</title>
+    <title>Login - KTU Result Analyzer</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -96,18 +97,11 @@
     </div>
     <div class="auth-container">
         <div class="auth-card">
-            <div class="app-logo"
-                style="background: linear-gradient(135deg, var(--primary-accent), var(--secondary-accent)); display: inline-flex; width: 64px; height: 64px; border-radius: 16px; align-items: center; justify-content: center; margin-bottom: 2rem;">
-                <svg width="32" height="32" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M10 30V10H14V30H10Z" fill="white" />
-                    <path d="M18 30V18H22V30H18Z" fill="white" fill-opacity="0.8" />
-                    <path d="M26 30V22H30V30H26Z" fill="white" fill-opacity="0.6" />
-                    <path d="M14 14L22 22L30 14" stroke="white" stroke-width="3" stroke-linecap="round"
-                        stroke-linejoin="round" />
-                </svg>
-            </div>
+            <a href="{{ url_for('index') }}" class="app-logo">
+                <img src="{{ url_for('static', filename='favicon.png') }}" alt="Logo">
+            </a>
             <h2 style="font-size: 1.75rem; color: var(--text-primary);">Welcome Back</h2>
-            <p style="color: var(--text-secondary); margin-top: 0.5rem;">Log in to your Analyser account</p>
+            <p style="color: var(--text-secondary); margin-top: 0.5rem;">Log in to your Analyzer account</p>
 
             <form class="auth-form" action="/login" method="post">
                 {% with messages = get_flashed_messages() %}
